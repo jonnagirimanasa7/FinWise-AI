@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinWise AI - Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>AI Financial Recommendations</h1>
+
+        <h2>Welcome, {{ username }}!</h2>
+
+        <div class="card">
+            <h3>Financial Overview</h3>
+
+            <p>Total Income</p>
+            <h2>₹{{ "%.2f"|format(income) }}</h2>
+
+            <p>Total Expenses</p>
+            <h2>₹{{ "%.2f"|format(expenses) }}</h2>
+
+            <p>Available Balance</p>
+            <h2>₹{{ "%.2f"|format(balance) }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Our Recommendation</h3>
+            <p>{{ recommendation }}</p>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        <br><br>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+</body>
+</html>

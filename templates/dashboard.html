@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinWise AI - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">₹</div>
+            <span>FinWise <span class="highlight">AI</span></span>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}" class="sidebar-link active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('transactions') }}" class="sidebar-link">
+                <span>↔</span> Transactions
+            </a>
+
+            <a href="{{ url_for('expense_analysis_page') }}" class="sidebar-link">
+                <span>◉</span> Expense Analysis
+            </a>
+
+            <a href="{{ url_for('budget_planning_page') }}" class="sidebar-link">
+                <span>▣</span> Budget Planning
+            </a>
+
+            <a href="{{ url_for('savings_goals_page') }}" class="sidebar-link">
+                <span>◎</span> Savings Goals
+            </a>
+
+            <a href="{{ url_for('recommendations_page') }}" class="sidebar-link">
+                <span>✦</span> Recommendations
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="sidebar-link logout-link">
+                <span>↪</span> Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">PERSONAL FINANCE MANAGEMENT</p>
+                <h1>Dashboard</h1>
+                <p class="header-description">
+                    Welcome back, {{ username }}! Here's your financial overview.
+                </p>
+            </div>
+        </header>
+
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+
+        <!-- Financial Overview -->
+        <section class="section">
+
+            <p class="eyebrow">YOUR FINANCIAL STATUS</p>
+            <h2>Financial Overview</h2>
+
+            <div class="overview-grid">
+
+                <div class="finance-card">
+                    <p>Total Income</p>
+                    <h2>₹{{ "%.2f"|format(income) }}</h2>
+                    <span class="card-icon">↗</span>
+                </div>
+
+                <div class="finance-card">
+                    <p>Total Expenses</p>
+                    <h2>₹{{ "%.2f"|format(expenses) }}</h2>
+                    <span class="card-icon">↘</span>
+                </div>
+
+                <div class="finance-card">
+                    <p>Remaining Balance</p>
+                    <h2>₹{{ "%.2f"|format(balance) }}</h2>
+                    <span class="card-icon">₹</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Welcome Section -->
+        <section class="section">
+
+            <div class="content-card welcome-card">
+                <p class="eyebrow">SMARTER FINANCE. BETTER FUTURE.</p>
+
+                <h2>Take control of your money.</h2>
+
+                <p>
+                    Manage your income and expenses, analyze spending,
+                    plan your budget and achieve your savings goals
+                    with FinWise AI.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Quick Access -->
+        <section class="section">
+
+            <p class="eyebrow">MANAGE YOUR FINANCES</p>
+            <h2>Quick Access</h2>
+
+            <div class="overview-grid">
+
+                <a href="{{ url_for('transactions') }}" class="content-card quick-card">
+                    <h3>↔ Transactions</h3>
+                    <p>Add income and expenses and view transaction history.</p>
+                </a>
+
+                <a href="{{ url_for('expense_analysis_page') }}" class="content-card quick-card">
+                    <h3>◉ Expense Analysis</h3>
+                    <p>Understand your category-wise spending.</p>
+                </a>
+
+                <a href="{{ url_for('budget_planning_page') }}" class="content-card quick-card">
+                    <h3>▣ Budget Planning</h3>
+                    <p>Manage your needs, wants and savings budget.</p>
+                </a>
+
+                <a href="{{ url_for('savings_goals_page') }}" class="content-card quick-card">
+                    <h3>◎ Savings Goals</h3>
+                    <p>Set a financial goal and track your progress.</p>
+                </a>
+
+                <a href="{{ url_for('recommendations_page') }}" class="content-card quick-card">
+                    <h3>✦ Recommendations</h3>
+                    <p>Get financial suggestions based on your transactions.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            <p>FinWise AI | Smart Financial Management</p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

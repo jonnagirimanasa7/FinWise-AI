@@ -1,0 +1,158 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinWise AI - Savings Goals</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">₹</div>
+            <span>FinWise <span class="highlight">AI</span></span>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}" class="sidebar-link">⌂ Dashboard</a>
+            <a href="{{ url_for('transactions') }}" class="sidebar-link">↔ Transactions</a>
+            <a href="{{ url_for('expense_analysis_page') }}" class="sidebar-link">◉ Expense Analysis</a>
+            <a href="{{ url_for('budget_planning_page') }}" class="sidebar-link">▣ Budget Planning</a>
+            <a href="{{ url_for('savings_goals_page') }}" class="sidebar-link active">◎ Savings Goals</a>
+            <a href="{{ url_for('recommendations_page') }}" class="sidebar-link">✦ Recommendations</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="sidebar-link">↪ Logout</a>
+        </div>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <p class="eyebrow">BUILD YOUR FINANCIAL FUTURE</p>
+            <h1>Savings Goals</h1>
+            <p class="header-description">
+                Welcome, {{ username }}! Plan your savings and achieve your goals.
+            </p>
+        </header>
+
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+
+        <section class="section">
+
+            <p class="eyebrow">YOUR FINANCIAL TARGET</p>
+            <h2>Set Your Savings Goal</h2>
+
+            <div class="content-card">
+
+                <form action="{{ url_for('set_savings_goal') }}"
+                      method="POST"
+                      class="transaction-form">
+
+                    <input
+                        type="number"
+                        name="goal_amount"
+                        placeholder="Enter your savings goal (₹)"
+                        min="0.01"
+                        step="0.01"
+                        value="{{ savings_plan.goal_amount if savings_plan.goal_amount > 0 else '' }}"
+                        required
+                    >
+
+                    <button type="submit">Save Savings Goal</button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <p class="eyebrow">TRACK YOUR PROGRESS</p>
+            <h2>Your Savings Progress</h2>
+
+            <div class="content-card">
+
+                {% if savings_plan.goal_amount > 0 %}
+
+                <div class="savings-details">
+
+                    <div class="analysis-details">
+
+                        <div>
+                            <p>Goal Amount</p>
+                            <h3>₹{{ "%.2f"|format(savings_plan.goal_amount) }}</h3>
+                        </div>
+
+                        <div>
+                            <p>Current Savings</p>
+                            <h3>₹{{ "%.2f"|format(savings_plan.current_savings) }}</h3>
+                        </div>
+
+                        <div>
+                            <p>Remaining Amount</p>
+                            <h3>₹{{ "%.2f"|format(savings_plan.remaining_amount) }}</h3>
+                        </div>
+
+                    </div>
+
+                    <p class="savings-progress-text">
+                        Savings Progress: {{ savings_plan.progress }}%
+                    </p>
+
+                    <div class="progress-container">
+                        <div
+                            class="progress-bar"
+                            style="width: {{ savings_plan.progress }}%;">
+                        </div>
+                    </div>
+
+                    <div class="suggestion">
+                        <h3>Savings Goal Suggestions</h3>
+                        <p>{{ savings_plan.suggestion }}</p>
+                    </div>
+
+                </div>
+
+                {% else %}
+
+                    <p>Please set your savings goal to view your progress.</p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            <p>FinWise AI | Smart Financial Management</p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

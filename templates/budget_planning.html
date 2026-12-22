@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinWise AI - Budget Planning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">₹</div>
+            <span>FinWise <span class="highlight">AI</span></span>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}" class="sidebar-link">⌂ Dashboard</a>
+            <a href="{{ url_for('transactions') }}" class="sidebar-link">↔ Transactions</a>
+            <a href="{{ url_for('expense_analysis_page') }}" class="sidebar-link">◉ Expense Analysis</a>
+            <a href="{{ url_for('budget_planning_page') }}" class="sidebar-link active">▣ Budget Planning</a>
+            <a href="{{ url_for('savings_goals_page') }}" class="sidebar-link">◎ Savings Goals</a>
+            <a href="{{ url_for('recommendations_page') }}" class="sidebar-link">✦ Recommendations</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="sidebar-link">↪ Logout</a>
+        </div>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <p class="eyebrow">PLAN YOUR MONEY</p>
+            <h1>Budget Planning</h1>
+            <p class="header-description">
+                Welcome, {{ username }}! Manage your monthly budget wisely.
+            </p>
+        </header>
+
+
+        <section class="section">
+
+            <p class="eyebrow">50 - 30 - 20 RULE</p>
+            <h2>Your Budget Allocation</h2>
+
+            <div class="budget-grid">
+
+                <div class="budget-card">
+                    <span>50%</span>
+                    <h3>Needs Budget</h3>
+                    <h2>₹{{ "%.2f"|format(budget_plan.needs_budget) }}</h2>
+                    <p>Actual Spending</p>
+                    <h3>₹{{ "%.2f"|format(budget_plan.needs_spent) }}</h3>
+                </div>
+
+                <div class="budget-card">
+                    <span>30%</span>
+                    <h3>Wants Budget</h3>
+                    <h2>₹{{ "%.2f"|format(budget_plan.wants_budget) }}</h2>
+                    <p>Actual Spending</p>
+                    <h3>₹{{ "%.2f"|format(budget_plan.wants_spent) }}</h3>
+                </div>
+
+                <div class="budget-card">
+                    <span>20%</span>
+                    <h3>Savings Target</h3>
+                    <h2>₹{{ "%.2f"|format(budget_plan.savings_target) }}</h2>
+                    <p>Recommended Savings</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <p class="eyebrow">BUDGET PERFORMANCE</p>
+            <h2>Budget vs Actual Spending</h2>
+
+            <div class="content-card">
+
+                <canvas id="budgetChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <h2>Budget Summary</h2>
+
+            <div class="ai-card">
+
+                <div class="agent-icon">✦</div>
+
+                <div>
+                    <h3>Budget Planning Agent</h3>
+
+                    <p>{{ budget_plan.suggestion }}</p>
+
+                    <p>
+                        Total Spending:
+                        ₹{{ "%.2f"|format(budget_plan.total_spent) }}
+                    </p>
+
+                    <p>
+                        Remaining Balance:
+                        ₹{{ "%.2f"|format(budget_plan.remaining_balance) }}
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            <p>FinWise AI | Smart Financial Management</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+const chartCanvas = document.getElementById("budgetChart");
+
+if (chartCanvas) {
+
+    new Chart(chartCanvas, {
+
+        type: "bar",
+
+        data: {
+
+            labels: ["Needs", "Wants"],
+
+            datasets: [
+
+                {
+                    label: "Recommended Budget",
+
+                    data: [
+                        {{ budget_plan.needs_budget }},
+                        {{ budget_plan.wants_budget }}
+                    ],
+
+                    backgroundColor: "#A66AFF"
+                },
+
+                {
+                    label: "Actual Spending",
+
+                    data: [
+                        {{ budget_plan.needs_spent }},
+                        {{ budget_plan.wants_spent }}
+                    ],
+
+                    backgroundColor: "#5B2CA0"
+                }
+
+            ]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            scales: {
+
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: "#ffffff"
+                    }
+                },
+
+                x: {
+                    ticks: {
+                        color: "#ffffff"
+                    }
+                }
+
+            },
+
+            plugins: {
+
+                legend: {
+                    labels: {
+                        color: "#ffffff"
+                    }
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

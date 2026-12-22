@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinWise AI - Personal Finance Agent</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>FinWise AI</h1>
+
+        <h2>Smart Personal Finance Management</h2>
+
+        <p>
+            Manage your income, track expenses, plan your budget
+            and achieve your financial goals with FinWise AI.
+        </p>
+
+        <div class="card">
+            <h3>Track Your Expenses</h3>
+            <p>Monitor your daily income and expenses easily.</p>
+        </div>
+
+        <div class="card">
+            <h3>Smart Budget Planning</h3>
+            <p>Create a budget and manage your money effectively.</p>
+        </div>
+
+        <div class="card">
+            <h3>Savings Goals</h3>
+            <p>Set savings targets and track your progress.</p>
+        </div>
+
+        <div class="card">
+            <h3>AI Recommendations</h3>
+            <p>Get suggestions to improve your financial habits.</p>
+        </div>
+
+        <div class="actions">
+            <a href="{{ url_for('login') }}">Login</a>
+
+            <a href="{{ url_for('register') }}">Register</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

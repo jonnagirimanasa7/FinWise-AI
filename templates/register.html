@@ -1,0 +1,55 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - AI Personal Finance Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Create Account</h1>
+    <p>Join AI Personal Finance Agent</p>
+
+    <form action="{{ url_for('register') }}" method="POST" autocomplete="off">
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter Name"
+            autocomplete="off"
+            required
+        >
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Enter Email"
+            autocomplete="off"
+            required
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            autocomplete="new-password"
+            required
+        >
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <p>Already have an account?</p>
+
+    <a href="{{ url_for('login') }}">Login</a>
+
+</body>
+</html>

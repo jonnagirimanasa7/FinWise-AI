@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinWise AI - Transactions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">₹</div>
+            <span>FinWise <span class="highlight">AI</span></span>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}" class="sidebar-link">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('transactions') }}" class="sidebar-link active">
+                <span>↔</span> Transactions
+            </a>
+
+            <a href="{{ url_for('expense_analysis_page') }}" class="sidebar-link">
+                <span>◉</span> Expense Analysis
+            </a>
+
+            <a href="{{ url_for('budget_planning_page') }}" class="sidebar-link">
+                <span>▣</span> Budget Planning
+            </a>
+
+            <a href="{{ url_for('savings_goals_page') }}" class="sidebar-link">
+                <span>◎</span> Savings Goals
+            </a>
+
+            <a href="{{ url_for('recommendations_page') }}" class="sidebar-link">
+                <span>✦</span> Recommendations
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="sidebar-link logout-link">
+                <span>↪</span> Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <p class="eyebrow">TRACK YOUR MONEY</p>
+            <h1>Transactions</h1>
+            <p class="header-description">
+                Welcome, {{ username }}! Manage your income and expenses.
+            </p>
+        </header>
+
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+
+        <!-- Add Transaction -->
+        <section class="section">
+
+            <p class="eyebrow">ADD NEW RECORD</p>
+            <h2>Add Income or Expense</h2>
+
+            <div class="content-card">
+
+                <form action="{{ url_for('add_transaction') }}"
+                      method="POST"
+                      class="transaction-form">
+
+                    <select name="transaction_type" required>
+                        <option value="">Select Type</option>
+                        <option value="Income">Income</option>
+                        <option value="Expense">Expense</option>
+                    </select>
+
+                    <input type="text"
+                           name="category"
+                           placeholder="Category"
+                           required>
+
+                    <input type="number"
+                           name="amount"
+                           placeholder="Amount"
+                           min="0.01"
+                           step="0.01"
+                           required>
+
+                    <input type="text"
+                           name="description"
+                           placeholder="Description">
+
+                    <button type="submit">+ Add Transaction</button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- Transaction History -->
+        <section class="section">
+
+            <p class="eyebrow">YOUR MONEY ACTIVITY</p>
+            <h2>Transaction History</h2>
+
+            <div class="content-card table-wrapper">
+
+                <table>
+
+                    <tr>
+                        <th>Type</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Description</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+
+                    {% for transaction in transactions %}
+
+                    <tr>
+                        <td>{{ transaction['transaction_type'] }}</td>
+                        <td>{{ transaction['category'] }}</td>
+
+                        <td>
+                            ₹{{ "%.2f"|format(transaction['amount']) }}
+                        </td>
+
+                        <td>{{ transaction['description'] }}</td>
+                        <td>{{ transaction['date'] }}</td>
+
+                        <td>
+                            <form action="{{ url_for('delete_transaction', transaction_id=transaction['id']) }}"
+                                  method="POST">
+
+                                <button class="delete-btn" type="submit">
+                                    Delete
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6">No transactions added yet.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            <p>FinWise AI | Smart Financial Management</p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

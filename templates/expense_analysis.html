@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinWise AI - Expense Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">₹</div>
+            <span>FinWise <span class="highlight">AI</span></span>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}" class="sidebar-link">⌂ Dashboard</a>
+            <a href="{{ url_for('transactions') }}" class="sidebar-link">↔ Transactions</a>
+            <a href="{{ url_for('expense_analysis_page') }}" class="sidebar-link active">◉ Expense Analysis</a>
+            <a href="{{ url_for('budget_planning_page') }}" class="sidebar-link">▣ Budget Planning</a>
+            <a href="{{ url_for('savings_goals_page') }}" class="sidebar-link">◎ Savings Goals</a>
+            <a href="{{ url_for('recommendations_page') }}" class="sidebar-link">✦ Recommendations</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="sidebar-link">↪ Logout</a>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <p class="eyebrow">UNDERSTAND YOUR SPENDING</p>
+            <h1>Expense Analysis</h1>
+            <p class="header-description">
+                Welcome, {{ username }}! Analyze your spending habits.
+            </p>
+        </header>
+
+        <section class="section">
+            <h2>Category-wise Expenses</h2>
+
+            <div class="content-card">
+
+                {% if expense_analysis.category_totals %}
+
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Category</th>
+                            <th>Total Expenses</th>
+                        </tr>
+
+                        {% for category, amount in expense_analysis.category_totals.items() %}
+                        <tr>
+                            <td>{{ category }}</td>
+                            <td>₹{{ "%.2f"|format(amount) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+
+                <div class="analysis-details">
+                    <div>
+                        <p>Highest Spending Category</p>
+                        <h3>{{ expense_analysis.highest_category }}</h3>
+                    </div>
+
+                    <div>
+                        <p>Highest Spending Amount</p>
+                        <h3>₹{{ "%.2f"|format(expense_analysis.highest_amount) }}</h3>
+                    </div>
+                </div>
+
+                {% else %}
+                    <p>No expenses available. Add expenses to view analysis.</p>
+                {% endif %}
+
+                <div class="suggestion">
+                    <h3>Expense Control Suggestions</h3>
+                    <p>{{ expense_analysis.suggestion }}</p>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <p>FinWise AI | Smart Financial Management</p>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
