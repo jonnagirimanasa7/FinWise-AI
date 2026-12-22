@@ -1,2 +1,8 @@
+<<<<<<< HEAD
 flask
 pandas
+=======
+flask
+pandas
+gunicorn
+>>>>>>> eba46a18137bfa7dd69a3ad5eb718eb88bb00c8a
