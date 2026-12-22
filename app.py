@@ -411,8 +411,6 @@ if __name__ == "__main__":
     create_tables()
     app.run(debug=False, use_reloader=False)
 
-=======
-
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 import sqlite3
 import os
