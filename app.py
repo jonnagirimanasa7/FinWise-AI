@@ -139,13 +139,13 @@ def get_financial_data():
 
 
 # Home Page
-@app.route("/")
+app.route("/")
 def home():
     return render_template("index.html")
 
 
 # Registration
-@app.route("/register", methods=["GET", "POST"])
+app.route("/register", methods=["GET", "POST"])
 def register():
 
     if request.method == "POST":
@@ -199,7 +199,7 @@ def register():
 
 
 # Login
-@app.route("/login", methods=["GET", "POST"])
+app.route("/login", methods=["GET", "POST"])
 def login():
 
     if request.method == "POST":
@@ -239,7 +239,7 @@ def login():
 
 
 # Dashboard
-@app.route("/dashboard")
+app.route("/dashboard")
 def dashboard():
 
     if "user_id" not in session:
@@ -257,7 +257,7 @@ def dashboard():
 
 
 # Transactions Page
-@app.route("/transactions")
+app.route("/transactions")
 def transactions():
 
     if "user_id" not in session:
@@ -273,7 +273,7 @@ def transactions():
 
 
 # Add Transaction
-@app.route("/add_transaction", methods=["POST"])
+app.route("/add_transaction", methods=["POST"])
 def add_transaction():
 
     if "user_id" not in session:
@@ -334,7 +334,7 @@ def add_transaction():
 
 
 # Delete Transaction
-@app.route("/delete_transaction/<int:transaction_id>", methods=["POST"])
+app.route("/delete_transaction/<int:transaction_id>", methods=["POST"])
 def delete_transaction(transaction_id):
 
     if "user_id" not in session:
@@ -359,7 +359,7 @@ def delete_transaction(transaction_id):
 
 
 # Expense Analysis
-@app.route("/expense-analysis")
+app.route("/expense-analysis")
 def expense_analysis_page():
 
     if "user_id" not in session:
@@ -380,7 +380,7 @@ def expense_analysis_page():
 
 
 # Budget Planning
-@app.route("/budget-planning")
+app.route("/budget-planning")
 def budget_planning_page():
 
     if "user_id" not in session:
@@ -402,7 +402,7 @@ def budget_planning_page():
 
 
 # Savings Goals
-@app.route("/savings-goals")
+app.route("/savings-goals")
 def savings_goals_page():
 
     if "user_id" not in session:
@@ -424,7 +424,7 @@ def savings_goals_page():
 
 
 # Set or Update Savings Goal
-@app.route("/set_savings_goal", methods=["POST"])
+app.route("/set_savings_goal", methods=["POST"])
 def set_savings_goal():
 
     if "user_id" not in session:
@@ -464,7 +464,7 @@ def set_savings_goal():
 
 
 # Recommendations
-@app.route("/recommendations")
+app.route("/recommendations")
 def recommendations_page():
 
     if "user_id" not in session:
@@ -491,7 +491,7 @@ def recommendations_page():
 
 
 # Logout
-@app.route("/logout")
+app.route("/logout")
 def logout():
 
     session.clear()
