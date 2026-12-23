@@ -11,6 +11,7 @@ from agents.budget import create_budget_plan
 from agents.savings import calculate_savings_goal
 
 
+# Flask Application
 app = Flask(__name__)
 
 app.secret_key = os.environ.get(
@@ -18,14 +19,15 @@ app.secret_key = os.environ.get(
     "personal_finance_agent_secret_key"
 )
 
-# Database path
+
+# Database Configuration
 DATABASE = os.environ.get(
     "DATABASE_PATH",
     os.path.join("database", "finance.db")
 )
 
 
-# Database connection
+# Database Connection
 def get_db():
     db_folder = os.path.dirname(DATABASE)
 
@@ -38,7 +40,7 @@ def get_db():
     return conn
 
 
-# Create database tables
+# Create Database Tables
 def create_tables():
     conn = get_db()
 
@@ -76,7 +78,7 @@ def create_tables():
     conn.close()
 
 
-# Get logged-in user's financial data
+# Get Financial Data
 def get_financial_data():
 
     conn = get_db()
@@ -138,14 +140,14 @@ def get_financial_data():
     }
 
 
-# Home Page
-app.route("/")
+# HOME PAGE
+@app.route("/")
 def home():
     return render_template("index.html")
 
 
-# Registration
-app.route("/register", methods=["GET", "POST"])
+# REGISTRATION
+@app.route("/register", methods=["GET", "POST"])
 def register():
 
     if request.method == "POST":
@@ -190,7 +192,7 @@ def register():
             return redirect(url_for("login"))
 
         except sqlite3.IntegrityError:
-            flash("This email is already in use.")
+            flash("Registration could not be completed.")
 
         finally:
             conn.close()
@@ -198,8 +200,8 @@ def register():
     return render_template("register.html")
 
 
-# Login
-app.route("/login", methods=["GET", "POST"])
+# LOGIN
+@app.route("/login", methods=["GET", "POST"])
 def login():
 
     if request.method == "POST":
@@ -238,8 +240,8 @@ def login():
     return render_template("login.html")
 
 
-# Dashboard
-app.route("/dashboard")
+# DASHBOARD
+@app.route("/dashboard")
 def dashboard():
 
     if "user_id" not in session:
@@ -256,8 +258,8 @@ def dashboard():
     )
 
 
-# Transactions Page
-app.route("/transactions")
+# TRANSACTIONS
+@app.route("/transactions")
 def transactions():
 
     if "user_id" not in session:
@@ -272,8 +274,8 @@ def transactions():
     )
 
 
-# Add Transaction
-app.route("/add_transaction", methods=["POST"])
+# ADD TRANSACTION
+@app.route("/add_transaction", methods=["POST"])
 def add_transaction():
 
     if "user_id" not in session:
@@ -333,8 +335,8 @@ def add_transaction():
     return redirect(url_for("transactions"))
 
 
-# Delete Transaction
-app.route("/delete_transaction/<int:transaction_id>", methods=["POST"])
+# DELETE TRANSACTION
+@app.route("/delete_transaction/<int:transaction_id>", methods=["POST"])
 def delete_transaction(transaction_id):
 
     if "user_id" not in session:
@@ -358,8 +360,8 @@ def delete_transaction(transaction_id):
     return redirect(url_for("transactions"))
 
 
-# Expense Analysis
-app.route("/expense-analysis")
+# EXPENSE ANALYSIS
+@app.route("/expense-analysis")
 def expense_analysis_page():
 
     if "user_id" not in session:
@@ -379,8 +381,8 @@ def expense_analysis_page():
     )
 
 
-# Budget Planning
-app.route("/budget-planning")
+# BUDGET PLANNING
+@app.route("/budget-planning")
 def budget_planning_page():
 
     if "user_id" not in session:
@@ -401,8 +403,8 @@ def budget_planning_page():
     )
 
 
-# Savings Goals
-app.route("/savings-goals")
+# SAVINGS GOALS
+@app.route("/savings-goals")
 def savings_goals_page():
 
     if "user_id" not in session:
@@ -423,8 +425,8 @@ def savings_goals_page():
     )
 
 
-# Set or Update Savings Goal
-app.route("/set_savings_goal", methods=["POST"])
+# SET OR UPDATE SAVINGS GOAL
+@app.route("/set_savings_goal", methods=["POST"])
 def set_savings_goal():
 
     if "user_id" not in session:
@@ -463,8 +465,8 @@ def set_savings_goal():
     return redirect(url_for("savings_goals_page"))
 
 
-# Recommendations
-app.route("/recommendations")
+# RECOMMENDATIONS
+@app.route("/recommendations")
 def recommendations_page():
 
     if "user_id" not in session:
@@ -490,8 +492,8 @@ def recommendations_page():
     )
 
 
-# Logout
-app.route("/logout")
+# LOGOUT
+@app.route("/logout")
 def logout():
 
     session.clear()
@@ -499,11 +501,11 @@ def logout():
     return redirect(url_for("home"))
 
 
-# Initialize database tables for Flask and Gunicorn
+# INITIALIZE DATABASE
 create_tables()
 
 
-# Run locally
+# RUN APPLICATION LOCALLY
 if __name__ == "__main__":
     app.run(
         debug=False,
